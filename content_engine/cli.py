@@ -49,16 +49,6 @@ def build_parser():
     return parser
 
 
-def warn_if_over_limit(video):
-    """Warn when a rendered video exceeds the short-form duration limit."""
-    duration = render.video_duration_seconds(video)
-    if duration is not None and duration > render.MAX_DURATION_SECONDS:
-        print(
-            f"warning: {video.name} lasts {duration:.0f}s, over the 60s limit",
-            file=sys.stderr,
-        )
-
-
 def main(argv=None):
     args = build_parser().parse_args(argv)
     try:
@@ -69,7 +59,6 @@ def main(argv=None):
         if args.command == "render":
             scene_file, scene_name = render.resolve_scene(args.scene, args.scene_class)
             video = render.render_scene(scene_file, scene_name, quality=args.quality)
-            warn_if_over_limit(video)
             print(f"Video ready: {video}")
             return 0
         if args.command == "generate":
@@ -87,7 +76,6 @@ def main(argv=None):
             )
             scene_name = generate.find_scene_class(code)
             video = render.render_scene(scene_file, scene_name, quality=args.quality)
-            warn_if_over_limit(video)
             print(f"Video ready: {video}")
             return 0
     except (RuntimeError, ValueError, FileNotFoundError) as error:

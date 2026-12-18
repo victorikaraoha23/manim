@@ -12,7 +12,7 @@ DEFAULT_MODEL = "mistral-large-latest"
 GENERATED_DIR = Path(__file__).resolve().parent / "generated"
 
 PROMPT_TEMPLATE = """You write Manim Community edition scenes for a Tech & AI short-form explainer
-channel. Every video is short-form: strictly at most 60 seconds.
+channel. Every video is short-form: concise and engaging, with no filler.
 
 Write a single Python file for this topic: "{topic}"
 
@@ -21,8 +21,8 @@ Content rules:
   components, and one concrete example.
 - Tell the whole story from beginning to end: hook, explanation, summary. Never
   end abruptly and never cut the explanation short.
-- Fit everything into at most 60 seconds: use 4 to 6 short beats with concise
-  on-screen text instead of long sentences.
+- Keep it concise: use a handful of short beats with concise on-screen text
+  instead of long sentences.
 
 Technical rules:
 - Start with `from manim import *` and define exactly one Scene subclass.

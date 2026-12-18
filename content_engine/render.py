@@ -8,7 +8,6 @@ from . import generate
 from .registry import REPO_ROOT, get_scene
 
 QUALITY_FLAGS = {"l": "480p15", "m": "720p30", "h": "1080p60"}
-MAX_DURATION_SECONDS = 60
 
 
 def build_render_command(scene_file, scene_name, quality="m"):
@@ -51,22 +50,3 @@ def render_scene(scene_file, scene_name, quality="m", repo_root=REPO_ROOT):
     if not candidates:
         raise FileNotFoundError(f"No MP4 found under {video_dir} after rendering.")
     return candidates[-1]
-
-
-def video_duration_seconds(video_path):
-    """Return the video duration in seconds via ffprobe, or None if unavailable."""
-    command = [
-        "ffprobe",
-        "-v",
-        "error",
-        "-show_entries",
-        "format=duration",
-        "-of",
-        "default=noprint_wrappers=1:nokey=1",
-        str(video_path),
-    ]
-    try:
-        result = subprocess.run(command, capture_output=True, text=True, check=True)
-        return float(result.stdout.strip())
-    except (FileNotFoundError, subprocess.CalledProcessError, ValueError):
-        return None

@@ -51,9 +51,9 @@ LLM-generated scenes are written to `content_engine/generated/`.
 
 Quality flags: `l` = 480p15, `m` = 720p30 (default), `h` = 1080p60.
 
-Every video follows short-form rules: it covers the topic from beginning to end
-and stays within 60 seconds. The CLI prints a warning when a render exceeds the
-limit, and the generation prompt enforces the same rules for LLM-written scenes.
+Videos are short-form: each one covers the topic from beginning to end with no
+filler. There is no hard time limit, but scenes should stay concise. The
+generation prompt enforces the same style for LLM-written scenes.
 
 ## Tests
 
