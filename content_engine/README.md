@@ -33,9 +33,9 @@ generation prompt enforces the same style for LLM-written scenes.
    ```
 
    Voiceover uses [edge-tts](https://github.com/any1llc/edge-tts), which needs
-   network access. The default voice is `en-US-EmmaMultilingualNeural`; pass
-   `--voice` alone to use it, or `--voice <name>` for any other edge-tts voice,
-   for example `en-US-AndrewMultilingualNeural` or `en-GB-SoniaNeural`.
+   network access. The default voice is `en-US-AndrewMultilingualNeural` (male);
+   pass `--voice` alone to use it, or `--voice <name>` for any other edge-tts
+   voice, for example `en-US-EmmaMultilingualNeural` or `en-GB-SoniaNeural`.
 
 ## Usage
 
@@ -53,7 +53,7 @@ python -m content_engine render example_scenes/explainer_neural_network.py
 python -m content_engine render what-is-an-api --voice --captions
 
 # Voiceover only, with a specific voice; captions are still written as .srt
-python -m content_engine render what-is-an-api --voice en-US-AndrewMultilingualNeural
+python -m content_engine render what-is-an-api --voice en-US-EmmaMultilingualNeural
 
 # Generate a new scene about a topic with the Mistral API
 python -m content_engine generate "How transformers work"

@@ -22,6 +22,19 @@ BUILTIN_SCENES = {
             "APIs deliver the responses back."
         ),
     },
+    "how-ai-learns": {
+        "file": PACKAGE_ROOT / "scenes" / "how_ai_learns.py",
+        "scene": "HowAILearns",
+        "title": "How AI Learns from Data",
+        "narration": (
+            "Training an AI starts with data. Batches of examples flow into the "
+            "network, and the network makes a prediction. The prediction is "
+            "compared with the correct answer, and the difference becomes the "
+            "loss. The network then adjusts its weights to make the loss smaller. "
+            "This loop repeats thousands of times, and step by step the AI gets "
+            "better at making accurate predictions."
+        ),
+    },
 }
 
 

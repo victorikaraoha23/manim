@@ -119,6 +119,12 @@ def test_narration_for_builtin_uses_curated_script():
     assert "Application Programming Interface" in text
 
 
+def test_ai_training_scene_registered():
+    entry = BUILTIN_SCENES["how-ai-learns"]
+    assert entry["scene"] == "HowAILearns"
+    assert "loss" in narration.narration_for_scene(entry["file"]).lower()
+
+
 def test_narration_for_scene_file_falls_back_to_source(tmp_path):
     scene_file = tmp_path / "demo.py"
     scene_file.write_text('x = Text("Hello there", font_size=32)\n')
@@ -183,7 +189,7 @@ def test_parser_voice_and_captions_flags():
 
 def test_voice_flag_without_value_uses_default():
     args = build_parser().parse_args(["render", "what-is-an-api", "--voice"])
-    assert args.voice == "en-US-EmmaMultilingualNeural"
+    assert args.voice == "en-US-AndrewMultilingualNeural"
     assert args.voice == voice.DEFAULT_VOICE
 
 
