@@ -1,12 +1,13 @@
 """Text-to-speech narration and SRT caption generation."""
 
 import asyncio
+import time
 
 DEFAULT_VOICE = "en-US-AndrewMultilingualNeural"
 TICKS_PER_SECOND = 10_000_000
 
 
-def synthesize_speech(text, voice, audio_path, rate="+0%"):
+def synthesize_speech(text, voice, audio_path, rate="+0%", attempts=3):
     """Synthesize narration to an MP3 and return word boundary timings."""
     try:
         import edge_tts
@@ -36,7 +37,17 @@ def synthesize_speech(text, voice, audio_path, rate="+0%"):
                     )
         return words
 
-    return asyncio.run(synthesize())
+    last_error = None
+    for attempt in range(attempts):
+        try:
+            return asyncio.run(synthesize())
+        except edge_tts.exceptions.EdgeTTSException as error:
+            last_error = error
+            if attempt + 1 < attempts:
+                time.sleep(5 * (attempt + 1))
+    raise RuntimeError(
+        f"Speech synthesis failed after {attempts} attempts: {last_error}"
+    ) from last_error
 
 
 def format_timestamp(seconds):

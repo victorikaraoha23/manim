@@ -11,18 +11,16 @@ BUILTIN_SCENES = {
         "scene": "WhatIsAnAPI",
         "title": "What Is an API?",
         "narration": (
-            "Ever wondered how your weather app knows the forecast? That's an API "
-            "at work. An API, or Application Programming Interface, is like a "
-            "waiter in a restaurant. You, the app, are the customer. You send a "
-            "request, like asking for today's weather, and the API, the waiter, "
-            "carries it to the server, the kitchen. The kitchen sends the response "
-            "back, like seventy two degrees and sunny. HTTP methods are basically "
-            "menu options: GET to read data, POST to create, PUT to update, DELETE "
-            "to remove. And status codes? 200 OK means the food is here, 404 not "
-            "found means that dish doesn't exist, and 401 unauthorized means show "
-            "your ID. The data itself travels as JSON, basically the receipt. So "
-            "APIs are just waiters for software: apps send requests, and APIs "
-            "deliver the responses back."
+            "Why did the app go to the restaurant? Because it had a request! Okay, "
+            "serious answer: an API, or Application Programming Interface, is like "
+            "a waiter. You, the app, are the customer. You send a request, like "
+            "today's weather, and the waiter carries it to the kitchen, the server. "
+            "The kitchen cooks up a response, like seventy two degrees and sunny, "
+            "and the waiter brings it back. HTTP methods? Those are just menu "
+            "options. And when the kitchen says we don't have that dish... that's "
+            "a 404. ID please... that's a 401. The data comes back as JSON, "
+            "basically the receipt. So APIs are just waiters for software. Apps "
+            "send requests, APIs deliver responses. Now you know!"
         ),
     },
     "how-ai-learns": {
@@ -30,13 +28,13 @@ BUILTIN_SCENES = {
         "scene": "HowAILearns",
         "title": "How AI Learns from Data",
         "narration": (
-            "So how does AI actually learn? It's basically a very expensive "
-            "guessing game. Batches of examples flow into the network, and it "
-            "makes a prediction. Then we compare: was it right or wrong? The "
-            "difference is called the loss, basically how wrong the AI is. If it "
-            "guessed wrong, it nudges its internal weights a little and tries "
-            "again. Thousands of times. Eventually it stops guessing and starts "
-            "actually knowing things. Or at least, that's the dream."
+            "Welcome to the guessing game! How does AI learn? It guesses. You show "
+            "it a ton of examples, it guesses, and then you tell it: right or "
+            "wrong? The difference is the loss, basically how wrong the AI is. "
+            "Wrong? It nudges its weights and tries again. Right? Confetti time! "
+            "Thousands of guesses later, it stops guessing and starts knowing "
+            "things. Or at least, that's the dream. That's how AI learns: guess, "
+            "check, adjust, repeat!"
         ),
     },
 }

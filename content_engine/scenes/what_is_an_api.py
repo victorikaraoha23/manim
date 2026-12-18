@@ -53,36 +53,76 @@ def make_packets(start, color, count=3):
     )
 
 
+def make_robot(color=TEAL):
+    body = RoundedRectangle(width=0.9, height=0.7, corner_radius=0.15, color=color)
+    body.set_fill(color, opacity=0.25)
+    head = Circle(radius=0.28, color=color, stroke_width=2)
+    head.set_fill(color, opacity=0.25)
+    head.next_to(body, UP, buff=0.08)
+    antenna = Line(head.get_top(), head.get_top() + UP * 0.18, color=color)
+    antenna_tip = Dot(radius=0.04, color=YELLOW).move_to(head.get_top() + UP * 0.2)
+    eye_left = Dot(radius=0.04, color=color).move_to(
+        head.get_center() + LEFT * 0.09 + UP * 0.04
+    )
+    eye_right = Dot(radius=0.04, color=color).move_to(
+        head.get_center() + RIGHT * 0.09 + UP * 0.04
+    )
+    mouth = Line(
+        head.get_center() + LEFT * 0.08 + DOWN * 0.1,
+        head.get_center() + RIGHT * 0.08 + DOWN * 0.1,
+        color=color,
+    )
+    eyes = VGroup(eye_left, eye_right)
+    robot = VGroup(body, head, antenna, antenna_tip, eyes, mouth)
+    return robot, eyes
+
+
+def make_speech_bubble(text, font_size=26):
+    label = Text(text, font_size=font_size, color=BLACK)
+    box = RoundedRectangle(
+        width=label.width + 0.5,
+        height=label.height + 0.4,
+        corner_radius=0.15,
+        color=WHITE,
+    )
+    box.set_fill(WHITE, opacity=0.95)
+    label.move_to(box)
+    return VGroup(box, label)
+
+
 class WhatIsAnAPI(Scene):
-    """A complete explanation of APIs, explained like a restaurant."""
+    """A fun story about APIs, hosted by a robot."""
 
     def construct(self):
         title = Text("What Is an API?", font_size=48)
         title.to_edge(UP)
         self.play(AddTextLetterByLetter(title))
-        accent = Line(title.get_left(), title.get_right(), color=YELLOW, stroke_width=3)
-        accent.next_to(title, DOWN, buff=0.15)
-        self.play(Create(accent))
+
+        robot, eyes = make_robot()
+        robot.scale(0.8).move_to([-5.4, -2.8, 0])
+        self.play(GrowFromCenter(robot, rate_func=ease_out_back))
+        self.host_says(
+            robot, eyes, "Ever wondered how your weather app knows the forecast?"
+        )
 
         full_form = Text("API = Application Programming Interface", font_size=38)
-        definition = Text("A messenger between apps", font_size=30, color=GRAY)
-        intro = VGroup(full_form, definition).arrange(DOWN, buff=0.4)
+        full_form.move_to(UP * 0.5)
         self.play(Write(full_form))
-        self.play(FadeIn(definition, shift=DOWN))
-        self.wait(1.5)
-        self.play(FadeOut(intro))
+        self.host_says(robot, eyes, "An API is like a waiter in a restaurant.")
+        self.play(FadeOut(full_form))
 
         app_panel = make_panel("You (the App)", make_laptop(BLUE), BLUE)
         api_panel = make_panel("API (the Waiter)", make_bowtie(YELLOW), YELLOW)
         server_panel = make_panel("Server (the Kitchen)", make_pot(GREEN), GREEN)
         panels = VGroup(app_panel, api_panel, server_panel).arrange(RIGHT, buff=1.2)
-        panels.move_to(UP * 1.2)
+        panels.move_to(UP * 1.5)
         self.play(
             LaggedStart(
                 *[GrowFromCenter(panel, rate_func=ease_out_back) for panel in panels],
                 lag_ratio=0.3,
             )
         )
+        self.host_says(robot, eyes, "The app sends a request. Like ordering food!")
 
         app_c = app_panel.get_center()
         api_c = api_panel.get_center()
@@ -96,7 +136,6 @@ class WhatIsAnAPI(Scene):
         response_mid = api_c + RIGHT * edge + DOWN * 0.3
         response_end = api_c + LEFT * edge + DOWN * 0.3
         response_finish = app_c + RIGHT * edge + DOWN * 0.3
-
         request_arrows = VGroup(
             Arrow(request_start, request_mid, buff=0, color=BLUE),
             Arrow(request_end, request_finish, buff=0, color=BLUE),
@@ -109,13 +148,15 @@ class WhatIsAnAPI(Scene):
         request_label = Text("order: today's weather", font_size=24, color=BLUE)
         request_label.next_to(request_arrows[0], UP, buff=0.15)
         self.play(Write(request_label))
-
         packets = make_packets(request_start, BLUE)
         self.flow_segment(packets, request_start, request_mid, 1.5)
         self.play(FadeOut(packets), run_time=0.3)
         packets = make_packets(request_end, BLUE)
         self.flow_segment(packets, request_end, request_finish, 1.5)
         self.play(FadeOut(packets), run_time=0.3)
+        self.host_says(
+            robot, eyes, "The waiter carries it to the kitchen. That's the API!"
+        )
 
         self.play(LaggedStart(*[Create(a) for a in response_arrows], lag_ratio=0.2))
         response_label = Text("response: 72° and sunny", font_size=24, color=GREEN)
@@ -127,6 +168,9 @@ class WhatIsAnAPI(Scene):
         packets = make_packets(response_end, GREEN)
         self.flow_segment(packets, response_end, response_finish, 1.5)
         self.play(FadeOut(packets), run_time=0.3)
+        self.host_says(
+            robot, eyes, "And the response comes back. Seventy two degrees and sunny!"
+        )
 
         payload_box = RoundedRectangle(
             width=2.4, height=0.7, corner_radius=0.1, color=GREEN
@@ -137,7 +181,9 @@ class WhatIsAnAPI(Scene):
         payload = VGroup(payload_box, payload_text)
         payload.next_to(app_panel, DOWN, buff=0.6)
         self.play(FadeIn(payload, shift=UP, rate_func=ease_out_back))
-        self.wait(1)
+        self.host_says(
+            robot, eyes, "The data comes back as JSON. Basically the receipt."
+        )
         diagram = VGroup(
             panels,
             request_arrows,
@@ -147,6 +193,22 @@ class WhatIsAnAPI(Scene):
             payload,
         )
         self.play(FadeOut(diagram))
+
+        stamp = Text("404: we don't have that dish!", font_size=40, color=RED)
+        stamp.move_to(UP * 0.5)
+        self.play(GrowFromCenter(stamp, rate_func=ease_out_back))
+        self.wait(1.5)
+        self.play(FadeOut(stamp))
+        stamp2 = Text("401: ID please!", font_size=40, color=ORANGE)
+        stamp2.move_to(UP * 0.5)
+        self.play(GrowFromCenter(stamp2, rate_func=ease_out_back))
+        self.wait(1.5)
+        self.play(FadeOut(stamp2))
+        self.host_says(
+            robot,
+            eyes,
+            "When the kitchen says no... that's a 404. ID please... that's a 401.",
+        )
 
         def method_card(method, action, color):
             name = Text(method, font_size=30, color=color)
@@ -168,26 +230,12 @@ class WhatIsAnAPI(Scene):
                 lag_ratio=0.2,
             )
         )
-        self.wait(2)
+        self.host_says(
+            robot,
+            eyes,
+            "Menu options: GET to read, POST to order, PUT to change, DELETE to cancel.",
+        )
         self.play(FadeOut(methods_group))
-
-        codes_header = Text("Status codes, decoded", font_size=36)
-        codes = VGroup(
-            Text("200 OK - food is here", font_size=28, color=GREEN),
-            Text("404 Not Found - this dish doesn't exist", font_size=28, color=RED),
-            Text("401 Unauthorized - show your ID", font_size=28, color=ORANGE),
-        ).arrange(DOWN, buff=0.25, aligned_edge=LEFT)
-        json_line = Text(
-            "Data travels as JSON - basically the receipt", font_size=28, color=GRAY
-        )
-        codes_group = VGroup(codes_header, codes, json_line).arrange(DOWN, buff=0.5)
-        self.play(Write(codes_header))
-        self.play(
-            LaggedStart(*[FadeIn(code, shift=RIGHT) for code in codes], lag_ratio=0.2)
-        )
-        self.play(FadeIn(json_line, shift=DOWN))
-        self.wait(2)
-        self.play(FadeOut(codes_group))
 
         summary = VGroup(
             Text("APIs are just waiters for software.", font_size=40),
@@ -195,9 +243,23 @@ class WhatIsAnAPI(Scene):
                 "Apps send requests. APIs deliver responses.", font_size=32, color=GRAY
             ),
         ).arrange(DOWN, buff=0.4)
+        summary.move_to(UP * 0.5)
         self.play(Write(summary[0]))
         self.play(FadeIn(summary[1], shift=DOWN))
-        self.wait(3)
+        self.host_says(robot, eyes, "Now you know!")
+        self.wait(2)
+
+    def host_says(self, robot, eyes, text, duration=2.5):
+        """Make the robot host deliver a line in a speech bubble."""
+        bubble = make_speech_bubble(text)
+        bubble.move_to([0, -3.0, 0])
+        self.play(GrowFromCenter(bubble, rate_func=ease_out_back), run_time=0.5)
+        self.play(eyes.animate.scale([1, 0.1, 1]), run_time=0.08)
+        self.play(eyes.animate.scale([1, 10, 1]), run_time=0.08)
+        self.play(
+            robot.animate.shift(UP * 0.08), rate_func=there_and_back, run_time=duration
+        )
+        self.play(FadeOut(bubble), run_time=0.3)
 
     def flow_segment(self, packets, start, end, seconds, speed=0.6):
         """Animate packets flowing from start to end over the given seconds."""
