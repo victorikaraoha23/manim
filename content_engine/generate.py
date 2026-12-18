@@ -21,8 +21,8 @@ Content rules:
   components, and one concrete example.
 - Make it engaging and fun: use a casual tone and add a light joke or analogy
   in the on-screen text.
-- Use a fun story or game-show format with a host character, not a tutorial
-  structure. Include jokes and a surprising moment.
+- Keep the visuals clean and simple: clear diagrams with smooth motion, not
+  over-animated effects.
 - Tell the whole story from beginning to end: hook, explanation, summary. Never
   end abruptly and never cut the explanation short.
 - Keep it concise: use a handful of short beats with concise on-screen text
