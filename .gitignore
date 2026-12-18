@@ -133,3 +133,6 @@ dist/
 
 # Ignore the built dependencies
 third_party/*
+
+# Content engine generated scenes
+content_engine/generated/
