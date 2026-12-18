@@ -1,8 +1,12 @@
 # Tech & AI animation pipeline
 
 Create animated explainer videos about technology and AI with Manim. The pipeline
-renders Manim scenes to MP4 files. Publishing is deliberately out of scope: you
-publish the videos yourself.
+renders Manim scenes to MP4 files, with optional voiceover and captions.
+Publishing is deliberately out of scope: you publish the videos yourself.
+
+Videos are short-form: each one covers the topic from beginning to end with no
+filler. There is no hard time limit, but scenes should stay concise. The
+generation prompt enforces the same style for LLM-written scenes.
 
 ## Setup
 
@@ -20,12 +24,17 @@ publish the videos yourself.
    pip install -e .
    ```
 
-3. Optional, for LLM-generated scenes:
+3. Optional, for voiceover and LLM-generated scenes:
 
    ```bash
+   pip install -r content_engine/requirements.txt
    export MISTRAL_API_KEY="..."
    export MISTRAL_MODEL="mistral-large-latest"  # optional override
    ```
+
+   Voiceover uses [edge-tts](https://github.com/any1llc/edge-tts), which needs
+   network access. Any edge-tts voice works, for example `en-US-AriaNeural`,
+   `en-US-GuyNeural`, or `en-GB-SoniaNeural`.
 
 ## Usage
 
@@ -39,21 +48,30 @@ python -m content_engine render what-is-an-api
 # Render any scene file (the Scene class is auto-detected)
 python -m content_engine render example_scenes/explainer_neural_network.py
 
+# Render with voiceover, burned-in captions, and an .srt sidecar
+python -m content_engine render what-is-an-api --voice en-US-AriaNeural --captions
+
+# Voiceover only; captions are still written as an .srt sidecar
+python -m content_engine render what-is-an-api --voice en-US-AriaNeural
+
 # Generate a new scene about a topic with the Mistral API
 python -m content_engine generate "How transformers work"
 
-# Full pipeline: generate, then render
-python -m content_engine run "How transformers work" --quality h
+# Full pipeline: generate, render, and add voiceover
+python -m content_engine run "How transformers work" --voice en-US-AriaNeural
 ```
 
-Videos are written to `media/videos/<scene-file-stem>/<quality>/<SceneName>.mp4`.
-LLM-generated scenes are written to `content_engine/generated/`.
+Outputs:
+
+- Silent render: `media/videos/<scene-file-stem>/<quality>/<SceneName>.mp4`
+- Voiceover render: `<SceneName>_voiced.mp4` (narration muxed in, final frame
+  held if the narration runs longer than the animation)
+- Captions: `<SceneName>.srt` next to the video, plus burned-in captions when
+  `--captions` is passed
+- Narration audio: `<SceneName>_narration.mp3`
+- LLM-generated scenes: `content_engine/generated/`
 
 Quality flags: `l` = 480p15, `m` = 720p30 (default), `h` = 1080p60.
-
-Videos are short-form: each one covers the topic from beginning to end with no
-filler. There is no hard time limit, but scenes should stay concise. The
-generation prompt enforces the same style for LLM-written scenes.
 
 ## Tests
 
@@ -63,5 +81,6 @@ python -m pytest content_engine/tests
 
 ## Publishing
 
-Videos are saved as MP4 files only. Uploading to YouTube or any other platform is
-intentionally not part of this tool.
+Videos are saved as MP4 files with optional voice and captions only. Uploading
+to YouTube or any other platform is intentionally not part of this tool. The
+`.srt` sidecar can be uploaded as a subtitle track when you publish.
