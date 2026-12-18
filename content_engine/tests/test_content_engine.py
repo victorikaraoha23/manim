@@ -1,5 +1,7 @@
 """Tests for the content_engine pipeline (no rendering or network needed)."""
 
+import subprocess
+
 import pytest
 
 from content_engine import generate, render
@@ -104,3 +106,26 @@ def test_list_command(capsys):
     out = capsys.readouterr().out
     assert "what-is-an-api" in out
     assert "What Is an API?" in out
+
+
+def test_max_duration_is_one_minute():
+    assert render.MAX_DURATION_SECONDS == 60
+
+
+def test_video_duration_seconds(monkeypatch, tmp_path):
+    video = tmp_path / "video.mp4"
+    video.write_bytes(b"video")
+
+    def fake_run(command, **kwargs):
+        return subprocess.CompletedProcess(command, 0, stdout="12.8\n", stderr="")
+
+    monkeypatch.setattr(render.subprocess, "run", fake_run)
+    assert render.video_duration_seconds(video) == 12.8
+
+
+def test_video_duration_seconds_unavailable(monkeypatch, tmp_path):
+    def fake_run(command, **kwargs):
+        raise FileNotFoundError(command[0])
+
+    monkeypatch.setattr(render.subprocess, "run", fake_run)
+    assert render.video_duration_seconds(tmp_path / "video.mp4") is None

@@ -11,16 +11,23 @@ API_URL = "https://api.mistral.ai/v1/chat/completions"
 DEFAULT_MODEL = "mistral-large-latest"
 GENERATED_DIR = Path(__file__).resolve().parent / "generated"
 
-PROMPT_TEMPLATE = """You write Manim Community edition scenes for a Tech & AI explainer channel.
+PROMPT_TEMPLATE = """You write Manim Community edition scenes for a Tech & AI short-form explainer
+channel. Every video is short-form: strictly at most 60 seconds.
 
 Write a single Python file for this topic: "{topic}"
 
-Rules:
+Content rules:
+- Cover the topic comprehensively: what it is, how it works, the key terms or
+  components, and one concrete example.
+- Tell the whole story from beginning to end: hook, explanation, summary. Never
+  end abruptly and never cut the explanation short.
+- Fit everything into at most 60 seconds: use 4 to 6 short beats with concise
+  on-screen text instead of long sentences.
+
+Technical rules:
 - Start with `from manim import *` and define exactly one Scene subclass.
 - Use Text mobjects only, never Tex or MathTex (no LaTeX on the rendering machine).
-- Keep it between 30 and 60 seconds: 4 to 6 self.play calls plus short waits.
 - Keep every mobject inside the frame and use a readable font size.
-- End with a one-sentence summary on screen.
 - Output only the Python code: no markdown fences, no explanation.
 """
 
