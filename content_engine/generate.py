@@ -19,6 +19,8 @@ Write a single Python file for this topic: "{topic}"
 Content rules:
 - Cover the topic comprehensively: what it is, how it works, the key terms or
   components, and one concrete example.
+- Make it engaging and fun: use a casual tone and add a light joke or analogy
+  in the on-screen text.
 - Tell the whole story from beginning to end: hook, explanation, summary. Never
   end abruptly and never cut the explanation short.
 - Keep it concise: use a handful of short beats with concise on-screen text

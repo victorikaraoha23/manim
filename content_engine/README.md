@@ -7,6 +7,8 @@ Publishing is deliberately out of scope: you publish the videos yourself.
 Videos are short-form: each one covers the topic from beginning to end with no
 filler. There is no hard time limit, but scenes should stay concise. The
 generation prompt enforces the same style for LLM-written scenes.
+Narrations are casual and joke-friendly, and scenes use playful motion:
+typewriter titles, bouncy entrances, and live data flow between elements.
 
 ## Setup
 

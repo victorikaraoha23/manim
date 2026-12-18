@@ -11,15 +11,18 @@ BUILTIN_SCENES = {
         "scene": "WhatIsAnAPI",
         "title": "What Is an API?",
         "narration": (
-            "An API, short for Application Programming Interface, is a messenger "
-            "between apps. Your app sends a request through the API to a server, "
-            "like asking for today's weather. The server sends the response back "
-            "through the API, like seventy two degrees and sunny. APIs use HTTP "
-            "methods: GET to read data, POST to create data, PUT to update data, "
-            "and DELETE to remove data. Every response includes a status code, "
-            "like 200 OK, 404 not found, or 401 unauthorized. And the data itself "
-            "travels as JSON. So remember: apps send requests through APIs, and "
-            "APIs deliver the responses back."
+            "Ever wondered how your weather app knows the forecast? That's an API "
+            "at work. An API, or Application Programming Interface, is like a "
+            "waiter in a restaurant. You, the app, are the customer. You send a "
+            "request, like asking for today's weather, and the API, the waiter, "
+            "carries it to the server, the kitchen. The kitchen sends the response "
+            "back, like seventy two degrees and sunny. HTTP methods are basically "
+            "menu options: GET to read data, POST to create, PUT to update, DELETE "
+            "to remove. And status codes? 200 OK means the food is here, 404 not "
+            "found means that dish doesn't exist, and 401 unauthorized means show "
+            "your ID. The data itself travels as JSON, basically the receipt. So "
+            "APIs are just waiters for software: apps send requests, and APIs "
+            "deliver the responses back."
         ),
     },
     "how-ai-learns": {
@@ -27,12 +30,13 @@ BUILTIN_SCENES = {
         "scene": "HowAILearns",
         "title": "How AI Learns from Data",
         "narration": (
-            "Training an AI starts with data. Batches of examples flow into the "
-            "network, and the network makes a prediction. The prediction is "
-            "compared with the correct answer, and the difference becomes the "
-            "loss. The network then adjusts its weights to make the loss smaller. "
-            "This loop repeats thousands of times, and step by step the AI gets "
-            "better at making accurate predictions."
+            "So how does AI actually learn? It's basically a very expensive "
+            "guessing game. Batches of examples flow into the network, and it "
+            "makes a prediction. Then we compare: was it right or wrong? The "
+            "difference is called the loss, basically how wrong the AI is. If it "
+            "guessed wrong, it nudges its internal weights a little and tries "
+            "again. Thousands of times. Eventually it stops guessing and starts "
+            "actually knowing things. Or at least, that's the dream."
         ),
     },
 }

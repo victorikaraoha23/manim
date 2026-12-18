@@ -1,6 +1,7 @@
 """Built-in Tech & AI explainer scene: "How AI Learns from Data"."""
 
 from manim import *
+from manim.utils.rate_functions import ease_out_back
 
 
 def make_node(color):
@@ -9,18 +10,24 @@ def make_node(color):
     return node
 
 
-def make_dots(start, color, count=3):
-    return VGroup(*[Dot(radius=0.05, color=color).move_to(start) for _ in range(count)])
+def make_packets(start, color, count=3):
+    return VGroup(
+        *[
+            Rectangle(width=0.14, height=0.11, color=color, stroke_width=0)
+            .set_fill(color, opacity=0.9)
+            .move_to(start)
+            for _ in range(count)
+        ]
+    )
 
 
 class HowAILearns(Scene):
-    """A visual explanation of neural network training with live data flow."""
+    """A visual, playful explanation of neural network training."""
 
     def construct(self):
         title = Text("How AI Learns from Data", font_size=48)
         title.to_edge(UP)
-        self.play(Write(title))
-        self.wait(0.5)
+        self.play(AddTextLetterByLetter(title))
 
         input_nodes = VGroup(*[make_node(BLUE) for _ in range(3)]).arrange(
             DOWN, buff=0.5
@@ -51,9 +58,18 @@ class HowAILearns(Scene):
         self.play(Create(edges, lag_ratio=0.02), run_time=2)
         self.play(
             LaggedStart(
-                *[GrowFromCenter(node) for node in input_nodes],
-                *[GrowFromCenter(node) for node in hidden_nodes],
-                *[GrowFromCenter(node) for node in output_nodes],
+                *[
+                    GrowFromCenter(node, rate_func=ease_out_back)
+                    for node in input_nodes
+                ],
+                *[
+                    GrowFromCenter(node, rate_func=ease_out_back)
+                    for node in hidden_nodes
+                ],
+                *[
+                    GrowFromCenter(node, rate_func=ease_out_back)
+                    for node in output_nodes
+                ],
                 lag_ratio=0.05,
             )
         )
@@ -65,12 +81,12 @@ class HowAILearns(Scene):
         start = input_nodes[1].get_center()
         mid = hidden_nodes[1].get_center()
         end = output_nodes[0].get_center()
-        dots = make_dots(start, YELLOW)
-        self.flow_segment(dots, start, mid, 1.5)
-        self.play(FadeOut(dots), run_time=0.3)
-        dots = make_dots(mid, YELLOW)
-        self.flow_segment(dots, mid, end, 1.5)
-        self.play(FadeOut(dots), run_time=0.3)
+        packets = make_packets(start, YELLOW)
+        self.flow_segment(packets, start, mid, 1.5)
+        self.play(FadeOut(packets), run_time=0.3)
+        packets = make_packets(mid, YELLOW)
+        self.flow_segment(packets, mid, end, 1.5)
+        self.play(FadeOut(packets), run_time=0.3)
         self.play(Indicate(output_nodes[0], color=GREEN))
 
         loss = ValueTracker(1.0)
@@ -84,10 +100,12 @@ class HowAILearns(Scene):
             bar.move_to([anchor_x + width / 2, bar_y, 0])
             return bar
 
-        loss_label = Text("loss", font_size=28, color=RED)
-        loss_label.move_to([anchor_x - 0.8, bar_y, 0])
+        loss_label = Text("loss (how wrong it is)", font_size=26, color=RED)
+        loss_label.move_to([anchor_x + 2.0, bar_y + 0.55, 0])
         loss_bar = always_redraw(make_loss_bar)
-        step_text = Text("adjusting weights...", font_size=28, color=YELLOW)
+        step_text = Text(
+            "nudging the weights... try again!", font_size=28, color=YELLOW
+        )
         step_text.move_to([2.5, bar_y, 0])
         self.play(FadeIn(loss_label), FadeIn(step_text))
         self.add(loss_bar)
@@ -112,27 +130,31 @@ class HowAILearns(Scene):
 
         summary = VGroup(
             Text("AI adjusts its weights to reduce the loss.", font_size=36),
-            Text("Repeated many times, the AI gets better.", font_size=36, color=GRAY),
+            Text(
+                "Thousands of tries later... the AI gets better.",
+                font_size=36,
+                color=GRAY,
+            ),
         ).arrange(DOWN, buff=0.4)
         self.play(Write(summary[0]))
         self.play(FadeIn(summary[1], shift=DOWN))
         self.wait(3)
 
-    def flow_segment(self, dots, start, end, seconds, speed=0.6):
-        """Animate dots flowing from start to end over the given seconds."""
+    def flow_segment(self, packets, start, end, seconds, speed=0.6):
+        """Animate packets flowing from start to end over the given seconds."""
         clock = ValueTracker(0)
         self.add(clock)
-        for index, dot in enumerate(dots):
-            phase = index / len(dots)
+        for index, packet in enumerate(packets):
+            phase = index / len(packets)
 
             def updater(mob, phase=phase):
                 t = (clock.get_value() * speed + phase) % 1.0
                 mob.move_to(start + (end - start) * t)
 
-            dot.add_updater(updater)
-        self.add(dots)
+            packet.add_updater(updater)
+        self.add(packets)
         self.play(clock.animate.set_value(seconds), run_time=seconds, rate_func=linear)
-        for dot in dots:
-            dot.clear_updaters()
+        for packet in packets:
+            packet.clear_updaters()
         clock.clear_updaters()
         self.remove(clock)
