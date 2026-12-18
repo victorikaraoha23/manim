@@ -2,7 +2,7 @@
 
 import asyncio
 
-DEFAULT_VOICE = "en-US-AriaNeural"
+DEFAULT_VOICE = "en-US-EmmaMultilingualNeural"
 TICKS_PER_SECOND = 10_000_000
 
 

@@ -181,6 +181,12 @@ def test_parser_voice_and_captions_flags():
     assert args.captions is True
 
 
+def test_voice_flag_without_value_uses_default():
+    args = build_parser().parse_args(["render", "what-is-an-api", "--voice"])
+    assert args.voice == "en-US-EmmaMultilingualNeural"
+    assert args.voice == voice.DEFAULT_VOICE
+
+
 def test_captions_require_voice(capsys):
     assert main(["render", "what-is-an-api", "--captions"]) == 1
     assert "--captions requires --voice" in capsys.readouterr().err

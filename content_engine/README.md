@@ -33,8 +33,9 @@ generation prompt enforces the same style for LLM-written scenes.
    ```
 
    Voiceover uses [edge-tts](https://github.com/any1llc/edge-tts), which needs
-   network access. Any edge-tts voice works, for example `en-US-AriaNeural`,
-   `en-US-GuyNeural`, or `en-GB-SoniaNeural`.
+   network access. The default voice is `en-US-EmmaMultilingualNeural`; pass
+   `--voice` alone to use it, or `--voice <name>` for any other edge-tts voice,
+   for example `en-US-AndrewMultilingualNeural` or `en-GB-SoniaNeural`.
 
 ## Usage
 
@@ -48,17 +49,17 @@ python -m content_engine render what-is-an-api
 # Render any scene file (the Scene class is auto-detected)
 python -m content_engine render example_scenes/explainer_neural_network.py
 
-# Render with voiceover, burned-in captions, and an .srt sidecar
-python -m content_engine render what-is-an-api --voice en-US-AriaNeural --captions
+# Render with voiceover (default voice), burned-in captions, and an .srt sidecar
+python -m content_engine render what-is-an-api --voice --captions
 
-# Voiceover only; captions are still written as an .srt sidecar
-python -m content_engine render what-is-an-api --voice en-US-AriaNeural
+# Voiceover only, with a specific voice; captions are still written as .srt
+python -m content_engine render what-is-an-api --voice en-US-AndrewMultilingualNeural
 
 # Generate a new scene about a topic with the Mistral API
 python -m content_engine generate "How transformers work"
 
 # Full pipeline: generate, render, and add voiceover
-python -m content_engine run "How transformers work" --voice en-US-AriaNeural
+python -m content_engine run "How transformers work" --voice --captions
 ```
 
 Outputs:

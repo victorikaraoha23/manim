@@ -33,9 +33,11 @@ def build_parser():
     )
     render_parser.add_argument(
         "--voice",
+        nargs="?",
+        const=voice.DEFAULT_VOICE,
         default=None,
         metavar="VOICE",
-        help="Narration voice, e.g. en-US-AriaNeural. Enables voiceover.",
+        help="Narration voice; pass alone for the default en-US-EmmaMultilingualNeural.",
     )
     render_parser.add_argument(
         "--captions",
@@ -59,9 +61,11 @@ def build_parser():
     )
     run_parser.add_argument(
         "--voice",
+        nargs="?",
+        const=voice.DEFAULT_VOICE,
         default=None,
         metavar="VOICE",
-        help="Narration voice, e.g. en-US-AriaNeural. Enables voiceover.",
+        help="Narration voice; pass alone for the default en-US-EmmaMultilingualNeural.",
     )
     run_parser.add_argument(
         "--captions",
